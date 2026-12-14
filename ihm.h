@@ -14,6 +14,8 @@ class Ihm : public QMainWindow
 public:
     Ihm(QWidget *parent = nullptr);
     ~Ihm();
+    void lap(QString time, QString lap);
+    void save();
 
 private:
     Ui::Ihm *ui;
