@@ -6,6 +6,8 @@
 
 class Chrono : public QLCDNumber
 {
+    Q_OBJECT
+
 public:
     Chrono(QWidget *parent);
 
@@ -15,7 +17,7 @@ public slots:
     void lap();
 
 signals:
-    void lap(QString, QString);
+    void lap(QString time, QString gap);
     void stop();
     void start();
 

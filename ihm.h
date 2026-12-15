@@ -17,6 +17,12 @@ public:
     void lap(QString time, QString lap);
     void save();
 
+public slots:
+    void lap(QString time, QString gap);
+    void save();
+    void start();
+    void stop();
+
 private:
     Ui::Ihm *ui;
 };
