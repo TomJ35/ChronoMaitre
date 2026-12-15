@@ -2,6 +2,7 @@
 #include "ui_ihm.h"
 #include <QStandardItemModel>
 #include <QFileDialog>
+#include <chrono.h>
 
 Ihm::Ihm(QWidget *parent)
     : QMainWindow(parent)
@@ -15,11 +16,10 @@ Ihm::Ihm(QWidget *parent)
     ui->tableView->setModel(model);
     ui->tableView->viewport()->update();
 
-    connect(ui->buttonDemarrer, SIGNAL(clicked), Chrono, SLOT(startStop()));
-    connect(ui->buttonRetenir, SIGNAL(clicked), Chrono, SLOT(lap()));
-    connect(ui->timer, SIGNAL(timeout), Chrono, SLOT(tic()));
+    connect(ui->buttonDemarrer, SIGNAL(clicked()), ui->timer, SLOT(startStop()));
+    //connect(ui->buttonRetenir, SIGNAL(clicked), ui->timer, SLOT(&Chrono::lap()));
 
-    connect(ui->buttonExporter, SIGNAL(clicked), this, SLOT(save()));
+    //connect(ui->buttonExporter, SIGNAL(clicked), this, SLOT(save()));
 }
 
 Ihm::~Ihm()

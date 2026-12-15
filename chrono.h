@@ -7,7 +7,7 @@
 class Chrono : public QLCDNumber
 {
 public:
-    Chrono();
+    Chrono(QWidget *parent);
 
 public slots:
     void tic();
@@ -20,7 +20,8 @@ signals:
     void start();
 
 private:
-    QTimer timer;
+    QTimer *timer;
+    bool isStart = false;
 };
 
 #endif // CHRONO_H

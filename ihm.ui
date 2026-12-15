@@ -28,7 +28,7 @@
     </property>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <widget class="QLCDNumber" name="timer">
+      <widget class="Chrono" name="timer">
        <property name="font">
         <font>
          <pointsize>50</pointsize>
@@ -211,6 +211,13 @@ color: rgb(170, 0, 0);</string>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Chrono</class>
+   <extends>QLCDNumber</extends>
+   <header location="global">chrono.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
