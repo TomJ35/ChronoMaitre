@@ -10,12 +10,85 @@
       <height>600</height>
    </rect>
   </property>
+  <property name="minimumSize">
+   <size>
+    <width>360</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>360</width>
+    <height>600</height>
+   </size>
+  </property>
   <property name="windowTitle">
    <string>ChronoMaitre</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
-    <string notr="true">background: rgb(55, 55, 55);</string>
+    <string notr="true">QWidget#centralwidget {
+ background: #373737;
+}
+QPushButton {
+ border: 0;
+ border-radius: 0;
+ font-size: 15px;
+ color: white;
+ padding: 10px;
+}
+QPushButton#buttonDemarrer {
+ background: #0a9d45;
+}
+QPushButton#buttonDemarrer:hover {
+ background: #12b853;
+}
+QPushButton#buttonDemarrer[running=&quot;true&quot;] {
+ background: #d32f2f;
+}
+QPushButton#buttonDemarrer[running=&quot;true&quot;]:hover {
+ background: #e53935;
+}
+QPushButton#buttonRetenir {
+ background: #4a4a4a;
+ color: #a0a0a0;
+}
+QPushButton#buttonRetenir:enabled {
+ background: #555555;
+ color: white;
+}
+QPushButton#buttonExporter {
+ background: #3978c5;
+}
+QPushButton#buttonExporter:hover {
+ background: #4b8bd8;
+}
+QTableView {
+ background: #373737;
+ color: #111111;
+ gridline-color: #3a3a3a;
+ selection-background-color: #46b8dc;
+ selection-color: #111111;
+ border: 0;
+}
+QTableView::item {
+ background: #46b8dc;
+ padding: 5px;
+}
+QHeaderView::section {
+ background: #304c8d;
+ color: white;
+ border: 0;
+ padding: 8px;
+ font-weight: bold;
+}
+QTableView QHeaderView {
+ background: #373737;
+}
+QTableCornerButton::section {
+ background: #304c8d;
+ border: 0;
+}</string>
    </property>
    <widget class="QWidget" name="verticalLayoutWidget">
     <property name="geometry">
@@ -29,6 +102,15 @@
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
       <widget class="Chrono" name="timer">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>78</height>
+        </size>
+       </property>
+       <property name="digitCount">
+        <number>8</number>
+       </property>
        <property name="font">
         <font>
          <pointsize>50</pointsize>
@@ -75,8 +157,17 @@ color: rgb(170, 0, 0);</string>
        </item>
        <item>
         <widget class="QPushButton" name="buttonDemarrer">
-         <property name="styleSheet">
-          <string notr="true">;</string>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>40</height>
+          </size>
          </property>
          <property name="text">
           <string>Démarrer</string>
@@ -98,6 +189,18 @@ color: rgb(170, 0, 0);</string>
        </item>
        <item>
         <widget class="QPushButton" name="buttonRetenir">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>40</height>
+          </size>
+         </property>
          <property name="text">
           <string>Retenir</string>
          </property>
@@ -170,6 +273,18 @@ color: rgb(170, 0, 0);</string>
        </item>
        <item>
         <widget class="QPushButton" name="buttonExporter">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>40</height>
+          </size>
+         </property>
          <property name="text">
           <string>Exporter CSV</string>
          </property>

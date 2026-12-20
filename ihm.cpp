@@ -16,42 +16,7 @@ Ihm::Ihm(QWidget *parent)
 {
     ui->setupUi(this);
 
-    setMinimumSize(360, 600);
-    resize(360, 600);
-    setStyleSheet(QStringLiteral(
-        "QMainWindow { background: #373737; }"
-        "QWidget#centralwidget { background: #373737; }"
-        "QPushButton { border: 0; border-radius: 0; font-size: 15px; color: white; padding: 10px; }"
-        "QPushButton#buttonDemarrer { background: #0a9d45; }"
-        "QPushButton#buttonDemarrer:hover { background: #12b853; }"
-        "QPushButton#buttonRetenir { background: #4a4a4a; color: #a0a0a0; }"
-        "QPushButton#buttonRetenir:enabled { background: #555555; color: white; }"
-        "QPushButton#buttonExporter { background: #3978c5; }"
-        "QPushButton#buttonExporter:hover { background: #4b8bd8; }"
-        "QTableView { background: #373737; color: #111111; gridline-color: #3a3a3a; "
-        "selection-background-color: #46b8dc; selection-color: #111111; border: 0; }"
-        "QTableView::item { background: #46b8dc; padding: 5px; }"
-        "QHeaderView::section { background: #304c8d; color: white; border: 0; padding: 8px; font-weight: bold; }"
-        "QTableCornerButton::section { background: #304c8d; border: 0; }"
-    ));
-    ui->timer->setMinimumHeight(78);
-    ui->timer->setDigitCount(8);
     // Les quatre boutons ont exactement la même hauteur.
-    ui->buttonDemarrer->setFixedHeight(40);
-    ui->buttonRetenir->setFixedHeight(40);
-    ui->buttonExporter->setFixedHeight(40);
-    ui->buttonDemarrer->setStyleSheet(
-        QStringLiteral("QPushButton { background-color: #0a9d45; color: white; border: none; }"
-                       "QPushButton:hover { background-color: #12b853; }"));
-    ui->buttonRetenir->setStyleSheet(
-        QStringLiteral("QPushButton { background-color: #4a4a4a; color: #a0a0a0; border: none; }"
-                       "QPushButton:enabled { background-color: #555555; color: white; }"));
-    ui->buttonExporter->setStyleSheet(
-        QStringLiteral("QPushButton { background-color: #3978c5; color: white; border: none; }"
-                       "QPushButton:hover { background-color: #4b8bd8; }"));
-    ui->horizontalLayout_2->setStretch(0, 0);
-    ui->horizontalLayout_2->setStretch(1, 1);
-    ui->horizontalLayout_2->setStretch(2, 0);
 
     auto *model = new QStandardItemModel(0, 2, this);
     model->setHeaderData(0, Qt::Horizontal, QStringLiteral("Temps"));
@@ -62,8 +27,6 @@ Ihm::Ihm(QWidget *parent)
     ui->tableView->verticalHeader()->setVisible(false);
     ui->tableView->verticalHeader()->setDefaultSectionSize(38);
     ui->tableView->verticalHeader()->setVisible(true);
-    ui->tableView->verticalHeader()->setStyleSheet(
-        QStringLiteral("QHeaderView::section { background: #304c8d; color: white; border: 0; }"));
     ui->tableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->buttonRetenir->setEnabled(false);
 
@@ -92,18 +55,20 @@ void Ihm::start()
     }
 
     ui->buttonDemarrer->setText(QStringLiteral("Arrêter"));
-    ui->buttonDemarrer->setStyleSheet(
-        QStringLiteral("QPushButton { background-color: #d32f2f; color: white; border: none; }"
-                       "QPushButton:hover { background-color: #e53935; }"));
+    ui->buttonDemarrer->setProperty("running", true);
+    ui->buttonDemarrer->style()->unpolish(ui->buttonDemarrer);
+    ui->buttonDemarrer->style()->polish(ui->buttonDemarrer);
+    ui->buttonDemarrer->update();
     ui->buttonRetenir->setEnabled(true);
 }
 
 void Ihm::stop()
 {
     ui->buttonDemarrer->setText(QStringLiteral("Démarrer"));
-    ui->buttonDemarrer->setStyleSheet(
-        QStringLiteral("QPushButton { background-color: #0a9d45; color: white; border: none; }"
-                       "QPushButton:hover { background-color: #12b853; }"));
+    ui->buttonDemarrer->setProperty("running", false);
+    ui->buttonDemarrer->style()->unpolish(ui->buttonDemarrer);
+    ui->buttonDemarrer->style()->polish(ui->buttonDemarrer);
+    ui->buttonDemarrer->update();
     ui->buttonRetenir->setEnabled(false);
 }
 
