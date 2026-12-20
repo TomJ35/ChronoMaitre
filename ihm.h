@@ -12,12 +12,17 @@ class Ihm : public QMainWindow
     Q_OBJECT
 
 public:
-    Ihm(QWidget *parent = nullptr);
+    explicit Ihm(QWidget *parent = nullptr);
     ~Ihm();
-    void lap(QString time, QString lap);
+
+private slots:
+    void start();
+    void stop();
+    void lap(const QString &time, const QString &gap);
     void save();
 
 private:
     Ui::Ihm *ui;
 };
+
 #endif // IHM_H

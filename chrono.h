@@ -1,13 +1,15 @@
 #ifndef CHRONO_H
 #define CHRONO_H
-#include <QTimer>
-#include <QLCDNumber>
 
+#include <QLCDNumber>
+#include <QTimer>
 
 class Chrono : public QLCDNumber
 {
+    Q_OBJECT
+
 public:
-    Chrono(QWidget *parent);
+    explicit Chrono(QWidget *parent = nullptr);
 
 public slots:
     void tic();
@@ -15,12 +17,16 @@ public slots:
     void lap();
 
 signals:
-    void lap(QString, QString);
+    void lap(const QString &time, const QString &gap);
     void stop();
     void start();
 
 private:
-    QTimer *timer;
+    QString formatTime(int seconds) const;
+
+    QTimer *timer = nullptr;
+    int elapsedSeconds = 0;
+    int lastLapSeconds = 0;
     bool isStart = false;
 };
 
