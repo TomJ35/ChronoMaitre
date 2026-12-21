@@ -16,8 +16,6 @@ Ihm::Ihm(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // Les quatre boutons ont exactement la même hauteur.
-
     auto *model = new QStandardItemModel(0, 2, this);
     model->setHeaderData(0, Qt::Horizontal, QStringLiteral("Temps"));
     model->setHeaderData(1, Qt::Horizontal, QStringLiteral("Ecart"));
@@ -31,14 +29,11 @@ Ihm::Ihm(QWidget *parent)
     ui->buttonRetenir->setEnabled(false);
 
     connect(ui->buttonDemarrer, &QPushButton::clicked, ui->timer, &Chrono::startStop);
-    connect(ui->buttonRetenir, &QPushButton::clicked, ui->timer,
-            static_cast<void (Chrono::*)()>(&Chrono::lap));
+    connect(ui->buttonRetenir, &QPushButton::clicked, ui->timer, static_cast<void (Chrono::*)()>(&Chrono::lap));
     connect(ui->buttonExporter, &QPushButton::clicked, this, &Ihm::save);
     connect(ui->timer, &Chrono::start, this, &Ihm::start);
     connect(ui->timer, &Chrono::stop, this, &Ihm::stop);
-    connect(ui->timer,
-            static_cast<void (Chrono::*)(const QString &, const QString &)>(&Chrono::lap),
-            this, &Ihm::lap);
+    connect(ui->timer, static_cast<void (Chrono::*)(const QString &, const QString &)>(&Chrono::lap), this, &Ihm::lap);
 }
 
 Ihm::~Ihm()
@@ -101,9 +96,7 @@ void Ihm::save()
     out << "Temps;Ecart\n";
     const auto *model = ui->tableView->model();
     for (int row = 0; row < model->rowCount(); ++row) {
-        out << model->data(model->index(row, 0), Qt::DisplayRole).toString()
-            << ';'
-            << model->data(model->index(row, 1), Qt::DisplayRole).toString()
-            << '\n';
+        out << model->data(model->index(row, 0), Qt::DisplayRole).toString() << ';'
+            << model->data(model->index(row, 1), Qt::DisplayRole).toString() << '\n';
     }
 }
