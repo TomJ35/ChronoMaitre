@@ -30,7 +30,9 @@ Ihm::Ihm(QWidget *parent)
 
     connect(ui->buttonDemarrer, &QPushButton::clicked, ui->timer, &Chrono::startStop);
     connect(ui->buttonRetenir, &QPushButton::clicked, ui->timer, static_cast<void (Chrono::*)()>(&Chrono::lap));
+    
     connect(ui->buttonExporter, &QPushButton::clicked, this, &Ihm::save);
+    
     connect(ui->timer, &Chrono::start, this, &Ihm::start);
     connect(ui->timer, &Chrono::stop, this, &Ihm::stop);
     connect(ui->timer, static_cast<void (Chrono::*)(const QString &, const QString &)>(&Chrono::lap), this, &Ihm::lap);
